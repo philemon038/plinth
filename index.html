@@ -28,6 +28,14 @@
   <meta name="apple-mobile-web-app-title" content="Plinth">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
+  <!-- Keep Chrome's install prompt so the app can offer "Download app" on Android. -->
+  <script>
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.deferredInstallPrompt = event;
+    });
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
