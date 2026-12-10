@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Get Plinth, your study companion for Estate Management.">
+  <meta name="theme-color" content="#5B6CC4">
+  <title>Get Plinth</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../icons/Icon-192.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #171A26;
+      color: #E4E6F0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      background: #20243A;
+      border: 1px solid #2F3450;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .logo { width: 88px; height: 88px; border-radius: 20px; }
+    h1 { margin: 16px 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+    .lead { margin: 0 0 22px; color: #A0A5BD; line-height: 1.5; }
+    h2 { font-size: 17px; margin: 0 0 10px; }
+    section { margin-bottom: 20px; text-align: left; }
+    section[hidden] { display: none; }
+    ol { margin: 0 0 8px; padding-left: 22px; line-height: 1.7; color: #E4E6F0; }
+    .note { margin: 8px 0 0; font-size: 14px; color: #A0A5BD; line-height: 1.5; }
+    .hint[hidden] { display: none; }
+    .button {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 14px;
+      background: #5B6CC4;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #2F3450;
+      color: #E4E6F0;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../icons/Icon-192.png" alt="Plinth logo" width="88" height="88">
+    <h1>Get Plinth</h1>
+    <p class="lead">Your study companion for Estate Management. Install it on your phone for quicker access, or keep using it in your browser.</p>
+
+    <section id="android" hidden>
+      <h2>On Android</h2>
+      <button class="button" id="install" type="button">Download app</button>
+      <p class="note hint" id="android-hint" hidden>
+        No prompt appeared. Open the browser menu (⋮) and tap <b>Install app</b> or <b>Add to Home screen</b>.
+      </p>
+    </section>
+
+    <section id="iphone" hidden>
+      <h2>On iPhone</h2>
+      <ol>
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button (square with an arrow).</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>.</li>
+      </ol>
+      <p class="note">Notifications work from the Home Screen app. Open Plinth from its icon.</p>
+    </section>
+
+    <section id="computer" hidden>
+      <h2>On a computer</h2>
+      <p class="note">Plinth runs in your browser. You can also install it from the install icon in the address bar.</p>
+    </section>
+
+    <a class="button secondary" href="../">Stay in browser</a>
+  </main>
+
+  <script>
+    // Keep Chrome's install prompt so the Download button can use it.
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.deferredInstallPrompt = event;
+    });
+
+    (function () {
+      var agent = navigator.userAgent.toLowerCase();
+      var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      if (standalone) {
+        // Already installed: go straight to the app.
+        window.location.replace('../');
+        return;
+      }
+
+      var show = 'computer';
+      if (/iphone|ipad/.test(agent)) show = 'iphone';
+      else if (/android/.test(agent)) show = 'android';
+      document.getElementById(show).hidden = false;
+
+      document.getElementById('install').addEventListener('click', function () {
+        var prompt = window.deferredInstallPrompt;
+        if (prompt) {
+          prompt.prompt();
+        } else {
+          document.getElementById('android-hint').hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
